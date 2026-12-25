@@ -1,7 +1,7 @@
-import asyncio
 import pygame
 import math
 import random
+import sys
 
 pygame.init()
 
@@ -941,44 +941,42 @@ def add_sparkles(t):
             pygame.draw.circle(scene, (255, 220, 235), (int(p[0]), int(p[1])), 2)
 
 
-# ----------------------------- BROWSER-FRIENDLY ASYNC MAIN LOOP -----------------------------
-async def main():
-    start_time = pygame.time.get_ticks() / 1000.0
-    running = True
-    while running:
-        clock.tick(FPS)
-        t = pygame.time.get_ticks() / 1000.0 - start_time
+# ----------------------------- MAIN LOOP -----------------------------
+start_time = pygame.time.get_ticks() / 1000.0
+running = True
+while running:
+    clock.tick(FPS)
+    t = pygame.time.get_ticks() / 1000.0 - start_time
 
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_ESCAPE:
                 running = False
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_ESCAPE:
-                    running = False
 
-        # The Christmas room remains the background throughout the entire scene.
-        draw_room(scene, t)
-        if 7.5 <= t < 10.5:
-            draw_envelope(scene, t)
+    # The Christmas room remains the background throughout the entire scene.
+    draw_room(scene, t)
+    if 7.5 <= t < 10.5:
+        draw_envelope(scene, t)
 
-        # Bouquet is drawn into the room only after the letter sequence.
-        if t >= 33:
-            draw_bouquet(scene, t)
-        add_sparkles(t)
+    # Bouquet is drawn into the room only after the letter sequence.
+    if t >= 33:
+        draw_bouquet(scene, t)
+    add_sparkles(t)
 
-        render_ascii(scene)
+    render_ascii(scene)
 
-        # Letter overlays the room; the room remains visible around the paper.
-        if 10 <= t < 33:
-            draw_letter(t)
+    # Letter overlays the room; the room remains visible around the paper.
+    if 10 <= t < 33:
+        draw_letter(t)
 
-        # Final message remains above the bouquet.
-        if t >= 38:
-            msg = TITLE_FONT.render("Merry Christmas", True, (255, 208, 220))
-            screen.blit(msg, (WIDTH // 2 - msg.get_width() // 2, 64))
+    # Final message remains above the bouquet.
+    if t >= 38:
+        msg = TITLE_FONT.render("Merry Christmas", True, (255, 208, 220))
+        screen.blit(msg, (WIDTH // 2 - msg.get_width() // 2, 64))
 
-        pygame.display.flip()
-        await asyncio.sleep(0)
+    pygame.display.flip()
 
-
-asyncio.run(main())
+pygame.quit()
+sys.exit()
