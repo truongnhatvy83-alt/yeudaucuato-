@@ -22,7 +22,7 @@ ASCII_CHARS = " .,:;irsXA253hMHGS#9B&@"
 def load_font(candidates, size, bold=False, italic=False):
     # Prefer common Windows Unicode fonts; Arial/Segoe UI cover Vietnamese accents.
     import os
-    roots = [r"C:\Windows\Fonts", "/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/truetype/liberation"]
+    roots = [os.path.dirname(os.path.abspath(__file__)), r"C:\Windows\Fonts", "/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/truetype/liberation"]
     for root in roots:
         for name in candidates:
             path = os.path.join(root, name)
@@ -35,9 +35,9 @@ def load_font(candidates, size, bold=False, italic=False):
 
 ASCII_FONT = load_font(["consolab.ttf", "DejaVuSansMono-Bold.ttf", "LiberationMono-Bold.ttf"], 6, bold=True)
 # Segoe UI/Arial have broad Vietnamese Unicode coverage on Windows.
-TITLE_FONT = load_font(["segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"], 21, bold=True)
-SMALL_FONT = load_font(["segoeuii.ttf", "ariali.ttf", "DejaVuSans-Oblique.ttf", "LiberationSans-Italic.ttf"], 12, italic=True)
-LETTER_FONT = load_font(["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"], 13)
+TITLE_FONT = load_font(["NotoSans-Bold.ttf", "segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"], 21, bold=True)
+SMALL_FONT = load_font(["NotoSans-Italic.ttf", "segoeuii.ttf", "ariali.ttf", "DejaVuSans-Oblique.ttf", "LiberationSans-Italic.ttf"], 12, italic=True)
+LETTER_FONT = load_font(["NotoSans-Regular.ttf", "segoeui.ttf", "arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"], 13)
 
 BLACK = (5, 7, 15)
 CREAM = (247, 229, 205)
